@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Smart AI Traffic Management</title>
+
+<link rel="stylesheet" href="style3.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+
+</head>
+
+<body>
+
+<h1>🚦 Smart AI-Based Traffic Management System</h1>
+
+<div class="controls">
+
+<button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+
+<button onclick="analyzeTraffic()">Analyze Traffic</button>
+
+<label>
+<input type="checkbox" id="autoSim" onchange="toggleAutoSim(this)">
+Real-time Traffic Simulation
+</label>
+
+</div>
+
+
+<section class="section">
+
+<h2>Select Place Type</h2>
+
+<select id="placeType">
+
+<option value="village">Village</option>
+<option value="city">City</option>
+<option value="highway">Highway</option>
+
+</select>
+
+</section>
+
+
+<section class="section">
+
+<h2>Weather Condition</h2>
+
+<select id="weatherType">
+
+<option value="clear">Clear</option>
+<option value="rain">Rain</option>
+<option value="fog">Fog</option>
+<option value="night">Night</option>
+
+</select>
+
+</section>
+
+
+<section class="section">
+
+<h2>Upload Traffic Images</h2>
+
+<div class="image-grid">
+
+<div class="img-box">
+<label>North</label>
+<input type="file" accept="image/*" onchange="loadImage(event,'northImg')">
+<img id="northImg">
+</div>
+
+<div class="img-box">
+<label>East</label>
+<input type="file" accept="image/*" onchange="loadImage(event,'eastImg')">
+<img id="eastImg">
+</div>
+
+<div class="img-box">
+<label>South</label>
+<input type="file" accept="image/*" onchange="loadImage(event,'southImg')">
+<img id="southImg">
+</div>
+
+<div class="img-box">
+<label>West</label>
+<input type="file" accept="image/*" onchange="loadImage(event,'westImg')">
+<img id="westImg">
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h2>Emergency Mode</h2>
+
+<select id="emergencyDir">
+
+<option value="North">North</option>
+<option value="East">East</option>
+<option value="South">South</option>
+<option value="West">West</option>
+
+</select>
+
+<button onclick="activateEmergency()">🚑 Activate Emergency</button>
+
+</section>
+
+
+<section class="section">
+
+<h2>AI Decision Dashboard</h2>
+
+<p><b>Current Green:</b> <span id="result">-</span></p>
+
+<p><b>Status:</b> <span id="status">-</span></p>
+
+<h3>⏱ Countdown: <span id="timer">--</span></h3>
+
+</section>
+
+
+<section class="section">
+
+<h2>⚠ AI Safety Monitoring</h2>
+
+<p><b>Accident Risk:</b> <span id="accidentRisk">None</span></p>
+
+<p><b>AI Suggestion:</b> <span id="aiSuggestion">Normal Flow</span></p>
+
+</section>
+
+
+<section class="section">
+
+<h2>Intersection View</h2>
+
+<div class="signals">
+
+<div class="signal red northSignal">N</div>
+<div class="signal red eastSignal">E</div>
+<div class="signal red southSignal">S</div>
+<div class="signal red westSignal">W</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h2>Traffic Density Graph</h2>
+
+<canvas id="trafficChart" width="900" height="350"></canvas>
+
+</section>
+
+
+<script src="script3.js"></script>
+
+</body>
+</html>
